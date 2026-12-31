@@ -83,13 +83,12 @@ Chuyên ngành: Y khoa
 Đơn vị: Trường ĐH Y Dược, ĐHQGHN
 Học phần: VNU1001
 Mã lớp: VNU1001 QHY4`,
-  lienHe: `+84 947 699 200 · 261002742@vnu.edu.vn`,
   gioiThieu: `Là một sinh viên đến từ Trường Đại học Y Dược, ĐHQGHN, tôi quan tâm tới việc sử dụng công nghệ để hỗ trợ trong việc cập nhật các thông tin mới về ngành, cũng như dịch thuật các giáo trình nước ngoài. Ngoài giờ học, tôi thích đọc sách, nghe nhạc.`,
   mucTieu: `Viết mục tiêu học tập và định hướng của bạn ở đây.`,
   loiKet: `Viết cảm nhận sau sáu bài thực hành, điều tâm đắc và thách thức.`,
   // Tự đánh giá kỹ năng (0 đến 100), sửa theo bạn
   kyNang: [["Tư duy phản biện",88],["Biên tập và kiểm chứng thông tin",90],["Liêm chính học thuật",95],["Trình bày và tổ chức nội dung",87]],
-  congCu: `Gemini, Claude, ChatGPT, Canva AI, Davinci AI, Trello, Google Docs, Google Drive, Google Scholar, Google Sheets, ScienceDirect`,
+  congCu: `Gemini, Claude, ChatGPT, Capcut, Canva AI, Davinci AI, Trello, Google Docs, Google Drive, Google Scholar, Google Sheets, ScienceDirect`,
   baiTap: [
     {ten:`Thao tác cơ bản với tệp tin và thư mục`, mau:"#bfe0ff", anh:""},
     {ten:`Tìm kiếm và đánh giá thông tin học tập`, mau:"#ffffff", anh:""},
@@ -114,7 +113,7 @@ const $ = id => document.getElementById(id);
 const D = NOI_DUNG, so = i => String(i+1).padStart(2,"0");
 const the = (b,i,c="") => `<a class="tile ${c}" style="--mau:${b.mau}" href="#bai-${i+1}"><b>${so(i)}</b><span>${b.ten}</span></a>`;
 $("logo").textContent = D.ten;
-$("chan").textContent = `${D.ten}, ${D.lienHe}. Giao diện web được dựng với sự hỗ trợ của AI (Claude).`;
+$("chan").textContent = `${D.ten}, ${D.lienHe}.`;
 $("thanh").innerHTML = D.baiTap.map((b,i)=>the(b,i)).join("");
 
 function radar(){
@@ -138,7 +137,7 @@ const trangChu = () => `
   <a class="rv" href="#loi-ket">Lời kết</a>
 </section>
 <section id="gioi-thieu">
-  <h2 class="rv">Lời mở đầu</h2><p class="rv">${D.gioiThieu}</p><p class="rv">Liên hệ: ${D.lienHe}</p>
+  <h2 class="rv">Lời mở đầu</h2><p class="rv">${D.gioiThieu}</p>
   <div class="luoi" style="margin-top:32px">
     <div class="khung rv"><h3>Mục tiêu học tập và định hướng</h3><ul>
       <li>Hiểu cách công cụ AI hoạt động để dùng có kiểm soát.</li>
@@ -154,17 +153,17 @@ const trangChu = () => `
 </section>
 <section id="tong-quan">
   <h2 class="rv">Kỹ năng phát triển qua các bài tập</h2>
-  <div class="luoi">${[[6,"Bài thực hành"],[11,"Công cụ số & AI"],[10,"Nguồn học thuật"],[5,"Prompt thử nghiệm"]].map(x=>`<div class="khung rv" style="text-align:center"><span class="so">${x[0]}</span>${x[1]}</div>`).join("")}</div>
+  <div class="luoi">${[[6,"Bài thực hành"],[12,"Công cụ số & AI"],[10,"Nguồn học thuật"],[6,"Prompt thử nghiệm"]].map(x=>`<div class="khung rv" style="text-align:center"><span class="so">${x[0]}</span>${x[1]}</div>`).join("")}</div>
   <div class="khung rv" style="margin-top:22px"><h3>Năng lực số</h3>${radar()}</div>
   <div class="khung rv" style="margin-top:22px"><h3>Năng lực học thuật và tư duy</h3>${D.kyNang.map(k=>`<div>${k[0]}: ${k[1]}%<div class="vach"><i style="width:${k[1]}%"></i></div></div>`).join("")}</div>
   <div class="khung rv" style="margin-top:22px"><h3>Công cụ đã sử dụng</h3>${D.congCu.split(",").map(c=>`<span class="chip">${c.trim()}</span>`).join("")}</div>
 </section>
 <section id="loi-ket"><h2 class="rv">Lời kết</h2>
 <p class="rv">Sau sáu bài thực hành, mình nhận ra năng lực số không chỉ là biết mở một công cụ, mà là biết tổ chức công việc và giữ được sự chủ động.</p>
-<h3 class="rv">Trải nghiệm và cảm nhận</h3><p class="rv">Bài 1 giúp mình sắp xếp tệp gọn gàng. Bài 2 tập đánh giá nguồn tài liệu y khoa. Bài 3 cho thấy cách viết prompt ảnh hưởng đến câu trả lời. Bài 4 rèn làm việc nhóm trên nhiều công cụ. Bài 5 là trải nghiệm dùng AI hỗ trợ quảng bá ATK Định Hóa. Bài 6 nhắc mình về ranh giới khi dùng AI.</p>
+<h3 class="rv">Trải nghiệm và cảm nhận</h3><p class="rv">Bài 1 giúp tôi sắp xếp tệp gọn gàng. Bài 2 giúp tôi  đánh giá nguồn tài liệu mà không tin ngay lần đầu . Bài 3 cho thấy cách viết prompt ảnh hưởng đến câu trả lời. Bài 4 rèn làm việc nhóm trên nhiều công cụ. Bài 5 là trải nghiệm dùng AI hỗ trợ quảng bá ATK Định Hóa. Bài 6 dạy tôi về liêm chính học thuật khi dùng AI.</p>
 <h3 class="rv">Kiến thức và kỹ năng quan trọng nhất</h3><p class="rv">AI có thể tạo bản nháp nhanh, nhưng kiểm chứng, biên tập và chịu trách nhiệm cuối cùng vẫn là việc của mình. Với sinh viên y khoa, thông tin sai có thể gây hậu quả thật, nên bước này càng quan trọng.</p>
-<h3 class="rv">Điểm tâm đắc và thách thức</h3><p class="rv">Mình tâm đắc nhất là bài 5 vì được tạo ra một sản phẩm về địa danh lịch sử. Thách thức lớn nhất là dùng AI đủ để hiệu quả mà không phụ thuộc.</p>
-<h3 class="rv">Khai báo sử dụng AI cho portfolio</h3><p class="rv">Giao diện, mã HTML và lời văn nháp ở phần mục tiêu, lời kết được AI (Claude) hỗ trợ soạn. Mức độ sử dụng AI trong từng bài thực hành được trình bày theo báo cáo của bài đó.</p>
+<h3 class="rv">Điểm tâm đắc và thách thức</h3><p class="rv">Mình tâm đắc nhất là bài 5 vì tôi đã biết sử dụng công cụ AI hỗ trợ tạo ra các sản phẩm số nhằm quảng bá 1 di tích lịch sử. Thách thức lớn nhất là dùng AI sao cho hiệu quả mà không bị phụ thuộc vào AI.</p>
+<h3 class="rv">Khai báo sử dụng AI cho portfolio</h3><p class="rv"> Trong quá trình tạo lập portfolio, tôi đã sử dụng AI cho việc viết mã html, css, thiết kế 1 số bố cục trang web. Tuy nhiên tôi khẳng định AI không thay tôi làm chuyên môn, các sản phẩm, quyết định, thiết kế trong 6 bài tập.</p>
 <p class="rv">Ngày hoàn thiện: tháng 12/2026.</p></section>`;
 
 const trangBai = (b,i) => `
