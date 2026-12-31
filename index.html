@@ -49,8 +49,17 @@ figure{margin:0 0 22px}figcaption{color:var(--nhat);font-size:.85rem}audio{width
 footer{text-align:center;padding:40px;color:var(--nhat)}
 html{font-size:18px}
 body{font-size:1rem}
- .tt-row{display:flex;align-items:flex-start;justify-content:flex-start;gap:24px;flex-wrap:wrap}
-.tt-row .anh-cn{flex:0 0 130px;width:130px;height:130px;max-width:100%;object-fit:cover;border-radius:10%}
+.tt-row{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.tt-row img,
+img[src*="canhan.jpg"]{
+  width:140px !important;
+  height:140px !important;
+  max-width:140px !important;
+  flex:0 0 140px !important;
+  object-fit:cover !important;
+  border-radius:12px !important;
+  margin:0 !important;
+}
 </style>
 </head>
 <body>
@@ -150,12 +159,11 @@ const trangChu = () => `
 <img class="bia" src="anh/bia.jpg" alt="Portfolio">
 <section class="hero" style="min-height:auto">
 <div class="tt-row">
-  <img class="rv anh-cn" src="anh/canhan.jpg" alt="Ảnh cá nhân">
-  <div style="flex:1;min-width:260px">
+  <img src="anh/canhan.jpg" alt="Ảnh cá nhân">
+  <div style="flex:1;min-width:240px">
     <h2 class="rv">${D.ten}</h2>
     <p class="rv">${D.thongTin}</p>
   </div>
-</div>
   <div class="rv"><a class="nut" href="#muc-luc">Lật mở Portfolio</a></div>
 </section>
 <section id="muc-luc" class="ml">
