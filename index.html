@@ -199,7 +199,7 @@ const $ = id => document.getElementById(id);
 const D = NOI_DUNG, so = i => String(i+1).padStart(2,"0");
 const the = (b,i,c="") => `<a class="tile ${c}" style="--mau:${b.mau}" href="#bai-${i+1}"><b>${so(i)}</b><span>${b.ten}</span></a>`;
 $("logo").textContent = D.ten;
-$("chan").textContent = `${D.ten}, ${D.lienHe}.;
+$("chan").textContent = `${D.ten}, ${D.lienHe}.';
 $("thanh").innerHTML = D.baiTap.map((b,i)=>the(b,i)).join("");
 
 function radar(){
