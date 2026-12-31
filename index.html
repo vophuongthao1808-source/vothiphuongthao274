@@ -49,92 +49,6 @@ figure{margin:0 0 22px}figcaption{color:var(--nhat);font-size:.85rem}audio{width
 footer{text-align:center;padding:40px;color:var(--nhat)}
 html{font-size:18px}
 body{font-size:1rem}
-/* ===== THẺ THÔNG TIN CÁ NHÂN ===== */
-.tt-card{
-  background:var(--the);
-  border:1px solid #d5e7fa;
-  border-radius:28px;
-  padding:32px;
-  box-shadow:0 16px 40px rgba(21,58,102,.08);
-  display:grid;
-  grid-template-columns:220px 1fr;
-  gap:32px;
-  align-items:center;
-}
-:root.toi .tt-card{
-  border-color:#264a78;
-  box-shadow:0 16px 40px rgba(0,0,0,.35);
-}
-.tt-card .anh-cn{
-  width:100% !important;
-  aspect-ratio:4/5;
-  height:auto !important;
-  max-width:none !important;
-  object-fit:cover !important;
-  object-position:center 20%;
-  border-radius:20px !important;
-  border:3px solid var(--nen);
-  box-shadow:0 8px 20px rgba(21,58,102,.12);
-  display:block;
-  margin:0 !important;
-}
-.tt-info h2{
-  margin:0 0 12px;
-  font-size:clamp(1.6rem,3.2vw,2.3rem);
-  color:var(--chu);
-  line-height:1.2;
-}
-.tt-info p{
-  margin:0;
-  color:var(--nhat);
-  line-height:1.85;
-  white-space:pre-line;
-  font-size:.98rem;
-}
-.tt-info .nut{
-  margin-top:22px;
-  padding:11px 28px;
-  border-radius:99px;
-  font-weight:500;
-  transition:transform .2s,box-shadow .2s;
-}
-.tt-info .nut:hover{
-  transform:translateY(-2px);
-  box-shadow:0 8px 18px rgba(22,115,204,.28);
-}
-@media (max-width:680px){
-  .tt-card{
-    grid-template-columns:1fr;
-    padding:22px;
-    gap:20px;
-    text-align:center;
-  }
-  .tt-card .anh-cn{
-    max-width:200px !important;
-    margin:0 auto !important;
-  }
-}
-</style>
-</head>
-<body>
-<header>
-  <a href="#top"><b id="logo"></b></a>
-  <nav>
-    <a href="#gioi-thieu">Giới thiệu</a>
-    <div class="dd">
-      <button id="nutDuAn">Dự án ▾</button>
-      <div class="panel"><div class="cuon" id="thanh"></div></div>
-    </div>
-    <a href="#loi-ket">Lời kết</a>
-    <button id="sangToi" aria-label="Đổi giao diện sáng tối">◐</button>
-    <button onclick="print()">PDF</button>
-  </nav>
-</header>
-<main id="trang"></main>
-<footer id="chan"></footer>
-
-<script src="noidung.js"></script>
-<script> 
 </style>
 </head>
 <body>
@@ -169,12 +83,13 @@ Chuyên ngành: Y khoa
 Đơn vị: Trường ĐH Y Dược, ĐHQGHN
 Học phần: VNU1001
 Mã lớp: VNU1001 QHY4`,
+  lienHe: `+84 947 699 200 · 261002742@vnu.edu.vn`,
   gioiThieu: `Là một sinh viên đến từ Trường Đại học Y Dược, ĐHQGHN, tôi quan tâm tới việc sử dụng công nghệ để hỗ trợ trong việc cập nhật các thông tin mới về ngành, cũng như dịch thuật các giáo trình nước ngoài. Ngoài giờ học, tôi thích đọc sách, nghe nhạc.`,
   mucTieu: `Viết mục tiêu học tập và định hướng của bạn ở đây.`,
   loiKet: `Viết cảm nhận sau sáu bài thực hành, điều tâm đắc và thách thức.`,
   // Tự đánh giá kỹ năng (0 đến 100), sửa theo bạn
   kyNang: [["Tư duy phản biện",88],["Biên tập và kiểm chứng thông tin",90],["Liêm chính học thuật",95],["Trình bày và tổ chức nội dung",87]],
-  congCu: `Gemini, Claude, ChatGPT, Canva AI, Capcut, Davinci AI, Trello, Google Docs, Google Drive, Google Scholar, Google Sheets, ScienceDirect`,
+  congCu: `Gemini, Claude, ChatGPT, Canva AI, Davinci AI, Trello, Google Docs, Google Drive, Google Scholar, Google Sheets, ScienceDirect`,
   baiTap: [
     {ten:`Thao tác cơ bản với tệp tin và thư mục`, mau:"#bfe0ff", anh:""},
     {ten:`Tìm kiếm và đánh giá thông tin học tập`, mau:"#ffffff", anh:""},
@@ -199,7 +114,7 @@ const $ = id => document.getElementById(id);
 const D = NOI_DUNG, so = i => String(i+1).padStart(2,"0");
 const the = (b,i,c="") => `<a class="tile ${c}" style="--mau:${b.mau}" href="#bai-${i+1}"><b>${so(i)}</b><span>${b.ten}</span></a>`;
 $("logo").textContent = D.ten;
-$("chan").textContent = `${D.ten}, ${D.lienHe}.';
+$("chan").textContent = `${D.ten}, ${D.lienHe}. Giao diện web được dựng với sự hỗ trợ của AI (Claude).`;
 $("thanh").innerHTML = D.baiTap.map((b,i)=>the(b,i)).join("");
 
 function radar(){
@@ -211,14 +126,9 @@ function radar(){
 const trangChu = () => `
 <img class="bia" src="anh/bia.jpg" alt="Portfolio">
 <section class="hero" style="min-height:auto">
-<div class="tt-card">
-  <img class="anh-cn" src="anh/canhan.jpg" alt="Ảnh cá nhân">
-  <div class="tt-info">
-    <h2 class="rv">${D.ten}</h2>
-    <p class="rv">${D.thongTin}</p>
-    <a class="nut rv" href="#gioi-thieu">Lật mở Portfolio</a>
-  </div>
-</div>
+  <h2 class="rv">${D.ten}</h2>
+  <p class="rv">${D.thongTin}</p>
+  <div class="rv"><a class="nut" href="#muc-luc">Lật mở Portfolio</a></div>
 </section>
 <section id="muc-luc" class="ml">
   <h2 class="rv">Mục lục</h2>
@@ -244,17 +154,17 @@ const trangChu = () => `
 </section>
 <section id="tong-quan">
   <h2 class="rv">Kỹ năng phát triển qua các bài tập</h2>
-  <div class="luoi">${[[6,"Bài thực hành"],[12,"Công cụ số & AI"],[10,"Nguồn học thuật"],[6,"Prompt thử nghiệm"]].map(x=>`<div class="khung rv" style="text-align:center"><span class="so">${x[0]}</span>${x[1]}</div>`).join("")}</div>
+  <div class="luoi">${[[6,"Bài thực hành"],[11,"Công cụ số & AI"],[10,"Nguồn học thuật"],[5,"Prompt thử nghiệm"]].map(x=>`<div class="khung rv" style="text-align:center"><span class="so">${x[0]}</span>${x[1]}</div>`).join("")}</div>
   <div class="khung rv" style="margin-top:22px"><h3>Năng lực số</h3>${radar()}</div>
   <div class="khung rv" style="margin-top:22px"><h3>Năng lực học thuật và tư duy</h3>${D.kyNang.map(k=>`<div>${k[0]}: ${k[1]}%<div class="vach"><i style="width:${k[1]}%"></i></div></div>`).join("")}</div>
   <div class="khung rv" style="margin-top:22px"><h3>Công cụ đã sử dụng</h3>${D.congCu.split(",").map(c=>`<span class="chip">${c.trim()}</span>`).join("")}</div>
 </section>
 <section id="loi-ket"><h2 class="rv">Lời kết</h2>
-<p class="rv">Sau sáu bài thực hành, tôi nhận ra năng lực số không chỉ là biết mở một công cụ, mà là biết tổ chức công việc và giữ được sự chủ động.</p>
-<h3 class="rv">Trải nghiệm và cảm nhận</h3><p class="rv">Bài 1 giúp tôi sắp xếp tệp gọn gàng. Bài 2 tập đánh giá nguồn tài liệu thay vì tin luôn và không kiểm chứng lại. Bài 3 cho thấy cách viết prompt ảnh hưởng đến câu trả lời. Bài 4 rèn làm việc nhóm trên nhiều công cụ. Bài 5 là trải nghiệm dùng AI hỗ trợ quảng bá ATK Định Hóa. Bài 6 nhắc tôi về liêm chính học thuật khi dùng AI.</p>
+<p class="rv">Sau sáu bài thực hành, mình nhận ra năng lực số không chỉ là biết mở một công cụ, mà là biết tổ chức công việc và giữ được sự chủ động.</p>
+<h3 class="rv">Trải nghiệm và cảm nhận</h3><p class="rv">Bài 1 giúp mình sắp xếp tệp gọn gàng. Bài 2 tập đánh giá nguồn tài liệu y khoa. Bài 3 cho thấy cách viết prompt ảnh hưởng đến câu trả lời. Bài 4 rèn làm việc nhóm trên nhiều công cụ. Bài 5 là trải nghiệm dùng AI hỗ trợ quảng bá ATK Định Hóa. Bài 6 nhắc mình về ranh giới khi dùng AI.</p>
 <h3 class="rv">Kiến thức và kỹ năng quan trọng nhất</h3><p class="rv">AI có thể tạo bản nháp nhanh, nhưng kiểm chứng, biên tập và chịu trách nhiệm cuối cùng vẫn là việc của mình. Với sinh viên y khoa, thông tin sai có thể gây hậu quả thật, nên bước này càng quan trọng.</p>
-<h3 class="rv">Điểm tâm đắc và thách thức</h3><p class="rv">Mình tâm đắc nhất là bài 5 vì bài này đã giúp tôi sử dụng công cụ AI để tạo lập những sản phẩm số giúp quảng bá di tích lịch sử ATK. Thách thức lớn nhất là dùng AI sao cho hiệu quả mà không bị phụ thuộc.</p>
-<h3 class="rv">Khai báo sử dụng AI cho portfolio</h3><p class="rv">Trong quá trình tạo lập portfolio tôi đã sử dụng AI cho việc viết HTML, thiết kế 1 số bố cục của web. Tuy nhiên AI không thay thế tôi trong các báo cáo chuyên môn cũng như các sản phẩm, ý tưởng và các quyết định đều do tôi tự thực hiện và kiểm chứng. .</p>
+<h3 class="rv">Điểm tâm đắc và thách thức</h3><p class="rv">Mình tâm đắc nhất là bài 5 vì được tạo ra một sản phẩm về địa danh lịch sử. Thách thức lớn nhất là dùng AI đủ để hiệu quả mà không phụ thuộc.</p>
+<h3 class="rv">Khai báo sử dụng AI cho portfolio</h3><p class="rv">Giao diện, mã HTML và lời văn nháp ở phần mục tiêu, lời kết được AI (Claude) hỗ trợ soạn. Mức độ sử dụng AI trong từng bài thực hành được trình bày theo báo cáo của bài đó.</p>
 <p class="rv">Ngày hoàn thiện: tháng 12/2026.</p></section>`;
 
 const trangBai = (b,i) => `
