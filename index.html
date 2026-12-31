@@ -87,7 +87,7 @@ Mã lớp: VNU1001 QHY4`,
   mucTieu: `Viết mục tiêu học tập và định hướng của bạn ở đây.`,
   loiKet: `Viết cảm nhận sau sáu bài thực hành, điều tâm đắc và thách thức.`,
   // Tự đánh giá kỹ năng (0 đến 100), sửa theo bạn
-  kyNang: [["Tư duy phản biện",88],["Biên tập và kiểm chứng thông tin",90],["Liêm chính học thuật",95],["Trình bày và tổ chức nội dung",87]],
+  kyNang: [["Tư duy phản biện",88],["Biên tập và kiểm chứng thông tin",90],["Liêm chính học thuật",90],["Trình bày và tổ chức nội dung",87]],
   congCu: `Gemini, Claude, ChatGPT, Capcut, Canva AI, Davinci AI, Trello, Google Docs, Google Drive, Google Scholar, Google Sheets, ScienceDirect`,
   baiTap: [
     {ten:`Thao tác cơ bản với tệp tin và thư mục`, mau:"#bfe0ff", anh:""},
@@ -117,7 +117,7 @@ $("chan").textContent = `${D.ten}, ${D.lienHe}.`;
 $("thanh").innerHTML = D.baiTap.map((b,i)=>the(b,i)).join("");
 
 function radar(){
-  const d=[["Quản lý dữ liệu",85],["Tìm kiếm thông tin",88],["Prompt",90],["Cộng tác trực tuyến",92],["Ứng dụng AI",86],["Liêm chính",95]];
+  const d=[["Quản lý dữ liệu",85],["Tìm kiếm thông tin",88],["Prompt",90],["Cộng tác trực tuyến",92],["Ứng dụng AI",86],["Liêm chính",90]];
   const P=(i,r)=>[210+r*Math.sin(i*Math.PI/3),140-r*Math.cos(i*Math.PI/3)];
   const luc=f=>d.map((x,i)=>P(i,f(x))).join(" ");
   return `<svg viewBox="0 0 420 280" style="width:100%;max-width:520px;display:block;margin:auto" fill="currentColor" font-size="12">${[25,50,75,100].map(r=>`<polygon points="${luc(()=>r)}" fill="none" stroke="#8886"/>`).join("")}<polygon points="${luc(x=>x[1])}" fill="#1673cc44" stroke="#1673cc" stroke-width="2"/>${d.map((x,i)=>{const [a,b]=P(i,118);return `<text x="${a}" y="${b+4}" text-anchor="${i%3==0?"middle":i<3?"start":"end"}">${x[0]}</text>`}).join("")}</svg>`;
