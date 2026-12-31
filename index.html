@@ -49,16 +49,70 @@ figure{margin:0 0 22px}figcaption{color:var(--nhat);font-size:.85rem}audio{width
 footer{text-align:center;padding:40px;color:var(--nhat)}
 html{font-size:18px}
 body{font-size:1rem}
-.tt-row{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-.tt-row img,
-img[src*="canhan.jpg"]{
-  width:140px !important;
-  height:140px !important;
-  max-width:140px !important;
-  flex:0 0 140px !important;
+/* ===== THẺ THÔNG TIN CÁ NHÂN ===== */
+.tt-card{
+  background:var(--the);
+  border:1px solid #d5e7fa;
+  border-radius:28px;
+  padding:32px;
+  box-shadow:0 16px 40px rgba(21,58,102,.08);
+  display:grid;
+  grid-template-columns:220px 1fr;
+  gap:32px;
+  align-items:center;
+}
+:root.toi .tt-card{
+  border-color:#264a78;
+  box-shadow:0 16px 40px rgba(0,0,0,.35);
+}
+.tt-card .anh-cn{
+  width:100% !important;
+  aspect-ratio:4/5;
+  height:auto !important;
+  max-width:none !important;
   object-fit:cover !important;
-  border-radius:12px !important;
+  object-position:center 20%;
+  border-radius:20px !important;
+  border:3px solid var(--nen);
+  box-shadow:0 8px 20px rgba(21,58,102,.12);
+  display:block;
   margin:0 !important;
+}
+.tt-info h2{
+  margin:0 0 12px;
+  font-size:clamp(1.6rem,3.2vw,2.3rem);
+  color:var(--chu);
+  line-height:1.2;
+}
+.tt-info p{
+  margin:0;
+  color:var(--nhat);
+  line-height:1.85;
+  white-space:pre-line;
+  font-size:.98rem;
+}
+.tt-info .nut{
+  margin-top:22px;
+  padding:11px 28px;
+  border-radius:99px;
+  font-weight:500;
+  transition:transform .2s,box-shadow .2s;
+}
+.tt-info .nut:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 18px rgba(22,115,204,.28);
+}
+@media (max-width:680px){
+  .tt-card{
+    grid-template-columns:1fr;
+    padding:22px;
+    gap:20px;
+    text-align:center;
+  }
+  .tt-card .anh-cn{
+    max-width:200px !important;
+    margin:0 auto !important;
+  }
 }
 </style>
 </head>
@@ -158,13 +212,14 @@ function radar(){
 const trangChu = () => `
 <img class="bia" src="anh/bia.jpg" alt="Portfolio">
 <section class="hero" style="min-height:auto">
-<div class="tt-row">
-  <img src="anh/canhan.jpg" alt="Ảnh cá nhân">
-  <div style="flex:1;min-width:240px">
+<div class="tt-card">
+  <img class="anh-cn" src="anh/canhan.jpg" alt="Ảnh cá nhân">
+  <div class="tt-info">
     <h2 class="rv">${D.ten}</h2>
     <p class="rv">${D.thongTin}</p>
+    <a class="nut rv" href="#gioi-thieu">Lật mở Portfolio</a>
   </div>
-  <div class="rv"><a class="nut" href="#muc-luc">Lật mở Portfolio</a></div>
+</div>
 </section>
 <section id="muc-luc" class="ml">
   <h2 class="rv">Mục lục</h2>
