@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+/* ===== ĐỔI MÀU Ở ĐÂY ===== */
+:root{--nen:#eef7ff;--the:#fff;--chu:#153a66;--nhat:#46658a;--nhan:#1673cc}
+:root.toi{--nen:#0d2340;--the:#15335a;--chu:#eef7ff;--nhat:#b5cdea;--nhan:#8cc8ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--nen);color:var(--chu);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{position:fixed;inset:0 0 auto;height:64px;display:flex;justify-content:space-between;align-items:center;padding:0 5vw;background:var(--nen);z-index:9}
+nav{display:flex;gap:22px;align-items:center;height:100%}
+nav button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.dd{height:100%;display:flex;align-items:center}
+.panel{position:absolute;top:64px;left:0;right:0;background:var(--the);box-shadow:0 20px 40px #0002;opacity:0;visibility:hidden;transform:translateY(-10px);transition:.3s}
+.dd:hover .panel,.dd:focus-within .panel,.dd.open .panel{opacity:1;visibility:visible;transform:none}
+.cuon{display:flex;gap:16px;overflow-x:auto;padding:20px 5vw;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--nhan) transparent}
+.cuon .tile{flex:0 0 190px;scroll-snap-align:start}
+.tile{border:2px solid #9fcdf5;aspect-ratio:1;border-radius:28px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;background:var(--mau);color:#1b1d3a;line-height:1.35;transition:translate .3s,box-shadow .3s;overflow:hidden}
+.tile:hover{translate:0 -6px;box-shadow:0 14px 28px #0003}
+.tile b{font-size:2.4rem;font-weight:800;line-height:1}
+section,article{max-width:1000px;margin:auto;padding:90px 6vw}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(2.6rem,9vw,6rem);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(1.7rem,4vw,2.6rem);margin-bottom:24px;line-height:1.25}
+h3{margin:36px 0 8px;color:var(--nhan)}
+p{max-width:65ch;color:var(--nhat);white-space:pre-line}
+.nut{display:inline-block;margin-top:28px;padding:12px 26px;border-radius:99px;background:var(--nhan);color:var(--nen);font-weight:500}
+.luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.anh{display:block;max-width:100%;border-radius:20px;margin-top:16px}
+.ml a{display:flex;gap:18px;padding:14px 0;border-bottom:1px solid #8884}
+.ml a:hover{color:var(--nhan)}
+.so{font-size:2.6rem;font-weight:800;color:var(--nhan);display:block}
+.vach{height:8px;background:#8883;border-radius:9px;margin-bottom:16px}
+.vach i{display:block;height:100%;background:var(--nhan);border-radius:9px}
+@media print{header,.nut{display:none!important}.rv{opacity:1!important;filter:none!important;transform:none!important}}
+.bia{width:100%;display:block;margin-top:64px}
+.bai p,.bai ul,.bai ol,.bai .bang{margin-bottom:14px}
+.bai p{white-space:normal}.bai li{margin-left:22px;color:var(--nhat)}
+.bang{overflow-x:auto}table{border-collapse:collapse;min-width:520px;width:100%;background:var(--the);font-size:.9rem}
+td,th{border:1px solid #9fcdf5;padding:8px;vertical-align:top;text-align:left}
+figure{margin:0 0 22px}figcaption{color:var(--nhat);font-size:.85rem}audio{width:100%}
+.khung{background:var(--the);border:1px solid #9fcdf5;border-radius:20px;padding:22px}.khung h3{margin-top:0}.khung li{margin-left:20px}.chip{display:inline-block;border:1px solid #9fcdf5;border-radius:99px;padding:4px 16px;margin:4px}
+footer{text-align:center;padding:40px;color:var(--nhat)}
+html{font-size:18px}
+body{font-size:1rem}
+</style>
+</head>
+<body>
+<header>
+  <a href="#top"><b id="logo"></b></a>
+  <nav>
+    <a href="#gioi-thieu">Giới thiệu</a>
+    <div class="dd">
+      <button id="nutDuAn">Dự án ▾</button>
+      <div class="panel"><div class="cuon" id="thanh"></div></div>
+    </div>
+    <a href="#loi-ket">Lời kết</a>
+    <button id="sangToi" aria-label="Đổi giao diện sáng tối">◐</button>
+    <button onclick="print()">PDF</button>
+  </nav>
+</header>
+<main id="trang"></main>
+<footer id="chan"></footer>
+
+<script src="noidung.js"></script>
+<script>
+/* =====================================================
+   BẠN CHỈ CẦN SỬA PHẦN "NOI_DUNG" DƯỚI ĐÂY
+   - Sửa chữ nằm giữa hai dấu ` `  (xuống dòng thoải mái)
+   - Ảnh: bỏ file ảnh cùng thư mục rồi ghi tên, vd anh:"bai1.png"
+   ===================================================== */
+const NOI_DUNG = {
+  ten: `Võ Thị Phương Thảo`,
+  thongTin: `Sinh viên: Võ Thị Phương Thảo
+MSSV: 26100274
+Chuyên ngành: Y khoa
+Đơn vị: Trường ĐH Y Dược, ĐHQGHN
+Học phần: VNU1001
+Mã lớp: VNU1001 QHY4`,
+  lienHe: `+84 947 699 200 · 261002742@vnu.edu.vn`,
+  gioiThieu: `Là một sinh viên đến từ Trường Đại học Y Dược, ĐHQGHN, tôi quan tâm tới việc sử dụng công nghệ để hỗ trợ trong việc cập nhật các thông tin mới về ngành, cũng như dịch thuật các giáo trình nước ngoài. Ngoài giờ học, tôi thích đọc sách, nghe nhạc.`,
+  mucTieu: `Viết mục tiêu học tập và định hướng của bạn ở đây.`,
+  loiKet: `Viết cảm nhận sau sáu bài thực hành, điều tâm đắc và thách thức.`,
+  // Tự đánh giá kỹ năng (0 đến 100), sửa theo bạn
+  kyNang: [["Tư duy phản biện",88],["Biên tập và kiểm chứng thông tin",90],["Liêm chính học thuật",95],["Trình bày và tổ chức nội dung",87]],
+  congCu: `Gemini, Claude, ChatGPT, Canva AI, Davinci AI, Trello, Google Docs, Google Drive, Google Scholar, Google Sheets, ScienceDirect`,
+  baiTap: [
+    {ten:`Thao tác cơ bản với tệp tin và thư mục`, mau:"#bfe0ff", anh:""},
+    {ten:`Tìm kiếm và đánh giá thông tin học tập`, mau:"#ffffff", anh:""},
+    {ten:`Viết prompt hiệu quả cho các tác vụ học tập`, mau:"#d6ecff", anh:""},
+    {ten:`Công cụ hợp tác trực tuyến cho dự án nhóm`, mau:"#aed6fb", anh:""},
+    {ten:`Sáng tạo nội dung số đa phương tiện`, mau:"#f2f9ff", anh:""},
+    {ten:`Sử dụng AI có trách nhiệm trong học tập`, mau:"#c9e8fb", anh:""}
+  ]
+};
+/* Nội dung trong từng trang bài. Muốn mỗi bài khác nhau:
+   thêm  muc:[["Tiêu đề",`Nội dung`], ...]  vào bài đó ở trên. */
+const MUC_MAC_DINH = [
+  ["Mục tiêu",`Viết mục tiêu của bài.`],
+  ["Các bước thực hiện",`Bước 1: ...
+Bước 2: ...`],
+  ["Sản phẩm",`Mô tả sản phẩm, dán link hoặc thêm ảnh.`],
+  ["Kết luận",`Bạn học được điều gì?`]
+];
+
+/* ===== PHẦN DƯỚI KHÔNG CẦN SỬA ===== */
+const $ = id => document.getElementById(id);
+const D = NOI_DUNG, so = i => String(i+1).padStart(2,"0");
+const the = (b,i,c="") => `<a class="tile ${c}" style="--mau:${b.mau}" href="#bai-${i+1}"><b>${so(i)}</b><span>${b.ten}</span></a>`;
+$("logo").textContent = D.ten;
+$("chan").textContent = `${D.ten}, ${D.lienHe}. Giao diện web được dựng với sự hỗ trợ của AI (Claude).`;
+$("thanh").innerHTML = D.baiTap.map((b,i)=>the(b,i)).join("");
+
+function radar(){
+  const d=[["Quản lý dữ liệu",85],["Tìm kiếm thông tin",88],["Prompt",90],["Cộng tác trực tuyến",92],["Ứng dụng AI",86],["Liêm chính",95]];
+  const P=(i,r)=>[210+r*Math.sin(i*Math.PI/3),140-r*Math.cos(i*Math.PI/3)];
+  const luc=f=>d.map((x,i)=>P(i,f(x))).join(" ");
+  return `<svg viewBox="0 0 420 280" style="width:100%;max-width:520px;display:block;margin:auto" fill="currentColor" font-size="12">${[25,50,75,100].map(r=>`<polygon points="${luc(()=>r)}" fill="none" stroke="#8886"/>`).join("")}<polygon points="${luc(x=>x[1])}" fill="#1673cc44" stroke="#1673cc" stroke-width="2"/>${d.map((x,i)=>{const [a,b]=P(i,118);return `<text x="${a}" y="${b+4}" text-anchor="${i%3==0?"middle":i<3?"start":"end"}">${x[0]}</text>`}).join("")}</svg>`;
+}
+const trangChu = () => `
+<img class="bia" src="anh/bia.jpg" alt="Portfolio">
+<section class="hero" style="min-height:auto">
+  <h2 class="rv">${D.ten}</h2>
+  <p class="rv">${D.thongTin}</p>
+  <div class="rv"><a class="nut" href="#muc-luc">Lật mở Portfolio</a></div>
+</section>
+<section id="muc-luc" class="ml">
+  <h2 class="rv">Mục lục</h2>
+  <a class="rv" href="#gioi-thieu">Lời mở đầu</a>
+  ${D.baiTap.map((b,i)=>`<a class="rv" href="#bai-${i+1}"><b>${so(i)}</b>${b.ten}</a>`).join("")}
+  <a class="rv" href="#tong-quan">Tổng quan</a>
+  <a class="rv" href="#loi-ket">Lời kết</a>
+</section>
+<section id="gioi-thieu">
+  <h2 class="rv">Lời mở đầu</h2><p class="rv">${D.gioiThieu}</p><p class="rv">Liên hệ: ${D.lienHe}</p>
+  <div class="luoi" style="margin-top:32px">
+    <div class="khung rv"><h3>Mục tiêu học tập và định hướng</h3><ul>
+      <li>Hiểu cách công cụ AI hoạt động để dùng có kiểm soát.</li>
+      <li>Rèn thói quen tổ chức dữ liệu và tra cứu thông tin có hệ thống.</li>
+      <li>Kiểm chứng thông tin, nhất là tài liệu y khoa, trước khi sử dụng.</li>
+      <li>Định hướng lâu dài: dùng công nghệ số để cập nhật kiến thức ngành và dịch giáo trình nước ngoài, còn mình là người quyết định cuối cùng.</li></ul></div>
+    <div class="khung rv"><h3>Mục tiêu của portfolio</h3><p>Lưu sản phẩm của sáu bài thực hành ở một nơi dễ truy cập, dễ chia sẻ, và ghi lại quá trình tiến bộ của bản thân.</p></div>
+  </div>
+</section>
+<section id="du-an">
+  <h2 class="rv">Bài tập</h2>
+  <div class="luoi">${D.baiTap.map((b,i)=>the(b,i,"rv")).join("")}</div>
+</section>
+<section id="tong-quan">
+  <h2 class="rv">Kỹ năng phát triển qua các bài tập</h2>
+  <div class="luoi">${[[6,"Bài thực hành"],[11,"Công cụ số & AI"],[10,"Nguồn học thuật"],[5,"Prompt thử nghiệm"]].map(x=>`<div class="khung rv" style="text-align:center"><span class="so">${x[0]}</span>${x[1]}</div>`).join("")}</div>
+  <div class="khung rv" style="margin-top:22px"><h3>Năng lực số</h3>${radar()}</div>
+  <div class="khung rv" style="margin-top:22px"><h3>Năng lực học thuật và tư duy</h3>${D.kyNang.map(k=>`<div>${k[0]}: ${k[1]}%<div class="vach"><i style="width:${k[1]}%"></i></div></div>`).join("")}</div>
+  <div class="khung rv" style="margin-top:22px"><h3>Công cụ đã sử dụng</h3>${D.congCu.split(",").map(c=>`<span class="chip">${c.trim()}</span>`).join("")}</div>
+</section>
+<section id="loi-ket"><h2 class="rv">Lời kết</h2>
+<p class="rv">Sau sáu bài thực hành, mình nhận ra năng lực số không chỉ là biết mở một công cụ, mà là biết tổ chức công việc và giữ được sự chủ động.</p>
+<h3 class="rv">Trải nghiệm và cảm nhận</h3><p class="rv">Bài 1 giúp mình sắp xếp tệp gọn gàng. Bài 2 tập đánh giá nguồn tài liệu y khoa. Bài 3 cho thấy cách viết prompt ảnh hưởng đến câu trả lời. Bài 4 rèn làm việc nhóm trên nhiều công cụ. Bài 5 là trải nghiệm dùng AI hỗ trợ quảng bá ATK Định Hóa. Bài 6 nhắc mình về ranh giới khi dùng AI.</p>
+<h3 class="rv">Kiến thức và kỹ năng quan trọng nhất</h3><p class="rv">AI có thể tạo bản nháp nhanh, nhưng kiểm chứng, biên tập và chịu trách nhiệm cuối cùng vẫn là việc của mình. Với sinh viên y khoa, thông tin sai có thể gây hậu quả thật, nên bước này càng quan trọng.</p>
+<h3 class="rv">Điểm tâm đắc và thách thức</h3><p class="rv">Mình tâm đắc nhất là bài 5 vì được tạo ra một sản phẩm về địa danh lịch sử. Thách thức lớn nhất là dùng AI đủ để hiệu quả mà không phụ thuộc.</p>
+<h3 class="rv">Khai báo sử dụng AI cho portfolio</h3><p class="rv">Giao diện, mã HTML và lời văn nháp ở phần mục tiêu, lời kết được AI (Claude) hỗ trợ soạn. Mức độ sử dụng AI trong từng bài thực hành được trình bày theo báo cáo của bài đó.</p>
+<p class="rv">Ngày hoàn thiện: tháng 12/2026.</p></section>`;
+
+const trangBai = (b,i) => `
+<article>
+  <a class="nut" href="#du-an">Về danh sách bài</a>
+  <h3 class="rv">Bài thực hành ${so(i)}</h3><h2 class="rv">${b.ten}</h2>
+  ${b.anh ? `<img class="anh rv" src="${b.anh}" alt="${b.ten}">` : ""}
+  ${BAI_HTML[i+1] ? `<div class="bai">${BAI_HTML[i+1]}</div>` : (b.muc||MUC_MAC_DINH).map(m=>`<h3 class="rv">${m[0]}</h3><p class="rv">${m[1]}</p>`).join("")}
+  <a class="nut" href="#${i ? "bai-"+i : "muc-luc"}">Trang trước</a>
+  ${D.baiTap[i+1] ? `<a class="nut" href="#bai-${i+2}">Trang sau</a>` : `<a class="nut" href="#tong-quan">Trang sau</a>`}
+</article>`;
+
+let dangXem = null;
+function chuyenTrang(){
+  const h = location.hash.slice(1), m = h.match(/^bai-(\d)$/);
+  const i = m && D.baiTap[m[1]-1] ? m[1]-1 : -1;
+  document.querySelector(".dd").classList.remove("open");
+  document.activeElement.blur();
+  if(i !== dangXem){
+    dangXem = i;
+    $("trang").innerHTML = i<0 ? trangChu() : trangBai(D.baiTap[i],i);
+    const dich = i<0 && $(h);
+    document.querySelectorAll(".bai>*").forEach(e=>e.classList.add("rv"));
+    scrollTo({top: dich ? dich.offsetTop-70 : 0, behavior:"instant"});
+  }
+}
+addEventListener("hashchange", chuyenTrang);
+chuyenTrang();
+
+/* Hiệu ứng: mờ rồi rõ dần theo đúng tốc độ kéo trang */
+const itDong = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function hieuUng(){
+  const cao = innerHeight;
+  const cuoi = scrollY + cao >= document.documentElement.scrollHeight - 4;
+  document.querySelectorAll("main .rv").forEach(e=>{
+    const y = e.getBoundingClientRect().top - (1-(e.p||0))*50;
+    let dich = Math.min(1, Math.max(0, (cao-y)/(cao*0.4)));
+    if(itDong || cuoi || y+scrollY < cao*0.85) dich = 1;
+    e.p = (e.p||0) + (dich-(e.p||0))*0.1;   /* 0.1 = độ mượt */
+    e.style.opacity = e.p;
+    e.style.filter = e.p>0.99 ? "none" : `blur(${(1-e.p)*8}px)`;
+    e.style.transform = `translateY(${(1-e.p)*50}px)`;
+  });
+  requestAnimationFrame(hieuUng);
+}
+hieuUng();
+
+$("nutDuAn").onclick = () => document.querySelector(".dd").classList.toggle("open");
+$("thanh").addEventListener("wheel", e=>{ e.preventDefault(); e.currentTarget.scrollLeft += e.deltaY + e.deltaX; }, {passive:false});
+$("sangToi").onclick = () => document.documentElement.classList.toggle("toi");
+</script>
+</body>
+</html>
